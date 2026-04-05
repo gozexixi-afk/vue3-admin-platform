@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "Category" });
 import useCategoryStore from "@/store/modules/category";
 //引入分类接口
 import { onMounted } from "vue";

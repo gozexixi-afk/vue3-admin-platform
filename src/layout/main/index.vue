@@ -9,6 +9,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "Main" });
 import useLayOutSettingStore from "@/store/modules/setting";
 import { nextTick, ref, watch } from "vue";
 let layOutSettingStore = useLayOutSettingStore();
@@ -26,11 +27,6 @@ watch(
     });
   },
 );
-</script>
-<script lang="ts">
-export default {
-  name: "Main",
-};
 </script>
 <style scoped>
 .fade-enter-from {

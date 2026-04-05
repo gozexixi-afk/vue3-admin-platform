@@ -29,6 +29,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "Layout" });
 //获取路由对象
 import { useRoute } from "vue-router";
 import Logo from "./logo/index.vue";
@@ -41,11 +42,6 @@ import useLayOutSettingStore from "@/store/modules/setting";
 let LayOutSettingStore = useLayOutSettingStore();
 let userStore = useUserStore();
 let $route = useRoute();
-</script>
-<script lang="ts">
-export default {
-  name: "Layout",
-};
 </script>
 
 <style scoped lang="scss">

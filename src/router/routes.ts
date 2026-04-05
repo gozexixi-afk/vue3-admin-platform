@@ -39,17 +39,17 @@ export const constRoutes = [
       },
     ],
   },
-  // 数据大屏
-  {
-    name: "Screen",
-    path: "/screen",
-    component: () => import("@/views/screen/index.vue"),
-    meta: {
-      title: "数据大屏",
-      hidden: false,
-      icon: "DataAnalysis",
-    },
-  },
+  // // 数据大屏
+  // {
+  //   name: "Screen",
+  //   path: "/screen",
+  //   component: () => import("@/views/screen/index.vue"),
+  //   meta: {
+  //     title: "数据大屏",
+  //     hidden: false,
+  //     icon: "DataAnalysis",
+  //   },
+  // },
   // 权限管理
   {
     name: "Acl",
@@ -86,7 +86,7 @@ export const constRoutes = [
       {
         name: "Permission",
         path: "/acl/permission",
-        component: () => import("@/views/acl/permission/index.vue"),
+        component: () => import("@/views/acl/menu/index.vue"),
         meta: {
           title: "菜单管理",
           hidden: false,

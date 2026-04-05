@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "Breadcrumb" });
 import { useRoute } from "vue-router";
 import { ArrowRight } from "@element-plus/icons-vue";
 import useLayOutSettingStore from "@/store/modules/setting";
@@ -31,11 +32,6 @@ let $route = useRoute();
 //点击图标方法
 const changeIcon = () => {
   LayOutSettingStore.fold = !LayOutSettingStore.fold;
-};
-</script>
-<script lang="ts">
-export default {
-  name: "Breadcrumb",
 };
 </script>
 <style scoped lang="scss">

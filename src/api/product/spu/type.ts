@@ -123,9 +123,9 @@ export interface skuSaleAttrValue {
 
 // sku数据ts类型
 export interface SkuData {
-  category3Id: string | number;//三级分类
-  spuID: string | number;//已有skuid
-  tmId: string | number;//spu品牌id
+  category3Id: string | number; //三级分类
+  spuID: string | number; //已有skuid
+  tmId: string | number; //spu品牌id
   skuName: string;
   price: string | number;
   weight: string | number;

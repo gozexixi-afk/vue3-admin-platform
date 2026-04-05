@@ -11,7 +11,7 @@
           ref="loginForms"
         >
           <h1>Hello</h1>
-          <h2>欢迎来到硅谷甄选</h2>
+          <h2>{{ setting.title }}运营平台</h2>
 
           <el-form-item prop="username">
             <el-input
@@ -59,9 +59,11 @@ let useStore = useUserStore();
 //定义变量控制按钮加载效果
 let loading = ref(false);
 //收集账号密码的数据
-let loginForm = reactive({ username: "admin", password: "111111" });
+let loginForm = reactive({ username: "", password: "" });
 //获取表单组件
 let loginForms = ref(loginForm);
+//引入setting配置对象
+import setting from "@/setting";
 const login = async () => {
   //保证所有表单验证通过才发请求
   // loginForms.value返回的对象上有一个validate（async）方法返回promise对象

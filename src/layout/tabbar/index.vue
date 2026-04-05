@@ -7,13 +7,8 @@
   </div>
 </template>
 
-<script lang="ts">
-export default {
-  name: "Tabbar",
-};
-</script>
-
 <script setup lang="ts">
+defineOptions({ name: "Tabbar" });
 import BreadCrumb from "./breadcrumb/index.vue";
 import Settings from "./setting/index.vue";
 </script>

@@ -1,7 +1,9 @@
 <template>
   <el-card class="box-card">
     <!-- 添加按钮 -->
-    <el-button type="primary" size="default" icon="Plus" @click="addTrademark">添加品牌</el-button>
+    <el-button type="primary" size="default" icon="Plus" @click="addTrademark"
+      >添加品牌</el-button
+    >
     <!-- 表单 -->
     <!-- 
       table {
@@ -21,8 +23,17 @@
 }
 -->
     <el-table border stripe style="margin: 10px 0px" :data="trademarkArr">
-      <el-table-column label="序号" align="center" width="80px;" type="index"></el-table-column>
-      <el-table-column label="品牌名称" align="center" prop="tmName"></el-table-column>
+      <el-table-column
+        label="序号"
+        align="center"
+        width="80px;"
+        type="index"
+      ></el-table-column>
+      <el-table-column
+        label="品牌名称"
+        align="center"
+        prop="tmName"
+      ></el-table-column>
       <el-table-column label="品牌LOGO" align="center">
         <template #="{ row, $index }">
           <img :src="row.logoUrl" height="100px;" alt="图片缺失" />
@@ -31,10 +42,19 @@
       <el-table-column lable="品牌操作">
         <template #="{ row, $index }">
           <!-- row是对应的行的数据 -->
-          <el-button type="primary" size="small" icon="Edit" @click="updateTrademark(row)"></el-button>
+          <el-button
+            type="primary"
+            size="small"
+            icon="Edit"
+            @click="updateTrademark(row)"
+          ></el-button>
 
-          <el-popconfirm :title="`您确定要删除${row.tmName}吗?`" width="200px" icon="Delete"
-            @confirm="removeTrademark(row.id)">
+          <el-popconfirm
+            :title="`您确定要删除${row.tmName}吗?`"
+            width="200px"
+            icon="Delete"
+            @confirm="removeTrademark(row.id)"
+          >
             <template #reference>
               <el-button type="danger" size="small" icon="Delete"></el-button>
             </template>
@@ -52,22 +72,50 @@
         layout设置分页器子组件布局的调整 ->将后面的组件放到右侧
         disabled是否禁用分页
     -->
-    <el-pagination v-model:current-page="pageNo" v-model:page-size="limit" :page-sizes="[3, 5, 7, 9]" :background="true"
-      layout=" prev, pager, next, jumper ,->,sizes, total" :total="total" @current-change="getHasTrademark"
-      @size-change="sizeChange" />
+    <el-pagination
+      v-model:current-page="pageNo"
+      v-model:page-size="limit"
+      :page-sizes="[3, 5, 7, 9]"
+      :background="true"
+      layout=" prev, pager, next, jumper ,->,sizes, total"
+      :total="total"
+      @current-change="getHasTrademark"
+      @size-change="sizeChange"
+    />
     <!-- :pageCount="9" -->
   </el-card>
   <!-- 对话框组件：在添加品牌与修改已有业务时使用 -->
   <!-- v-model控制显示隐藏 title设置对话框左上角标题 -->
-  <el-dialog v-model="dialogFormVisible" :title="trademarkParams.id ? '修改品牌' : '添加品牌'">
-    <el-form style="width: 80%" :model="trademarkParams" :rules="rules" ref="formRef">
+  <el-dialog
+    v-model="dialogFormVisible"
+    :title="trademarkParams.id ? '修改品牌' : '添加品牌'"
+  >
+    <el-form
+      style="width: 80%"
+      :model="trademarkParams"
+      :rules="rules"
+      ref="formRef"
+    >
       <el-form-item label="品牌名称" label-width="100px" prop="tmName">
-        <el-input placeholdor="请您输入品牌名称" v-model="trademarkParams.tmName"></el-input>
+        <el-input
+          placeholdor="请您输入品牌名称"
+          v-model="trademarkParams.tmName"
+        ></el-input>
       </el-form-item>
       <el-form-item label="品牌LOGO" label-width="100px" prop="logoUrl">
-        <el-upload class="avatar-uploader" action="/api/admin/product/fileUpload" :show-file-list="false"
-          :headers="uploadHeaders" :on-success="handleAvatarSuccess" :before-upload="beforeAvatarUpload">
-          <img v-if="trademarkParams.logoUrl" :src="trademarkParams.logoUrl" class="avatar" />
+        <el-upload
+          class="avatar-uploader"
+          action="/api/admin/product/fileUpload"
+          :show-file-list="false"
+          :headers="uploadHeaders"
+          :on-success="handleAvatarSuccess"
+          :before-upload="beforeAvatarUpload"
+        >
+          <img
+            v-if="trademarkParams.logoUrl"
+            :src="trademarkParams.logoUrl"
+            class="avatar"
+          />
           <el-icon v-else class="avatar-uploader-icon">
             <Plus />
           </el-icon>
@@ -83,6 +131,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "Trademark" });
 import useUserStore from "@/store/modules/user"; // 为了获取token让el-upload发送请求时带上,以及获取按钮权限
 import { ref, onMounted, reactive, computed, nextTick } from "vue";
 import {

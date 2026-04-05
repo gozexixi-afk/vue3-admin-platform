@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "Menu" });
 import { useRouter } from "vue-router";
 let $router = useRouter();
 //获取父组件传递的全部路由数组
@@ -55,12 +56,6 @@ defineProps(["menuList"]);
 //点击菜单的回调
 const goRoute = (vc: any) => {
   $router.push(vc.index);
-};
-</script>
-<!-- 递归组件必须有名字 -->
-<script lang="ts">
-export default {
-  name: "Menu",
 };
 </script>
 <style scoped></style>

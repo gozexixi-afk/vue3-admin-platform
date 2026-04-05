@@ -1,18 +1,14 @@
 <template>
   <div class="logo" v-if="!setting.logoHidden">
     <img :src="setting.logo" alt="" />
-    <p>{{ setting.title }}</p>
+    <p>{{ setting.title }}运营平台</p>
   </div>
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "Logo" });
 //引入设置标题与logo
 import setting from "@/setting";
-</script>
-<script lang="ts">
-export default {
-  name: "Logo",
-};
 </script>
 <style scoped lang="scss">
 .logo {

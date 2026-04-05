@@ -23,6 +23,8 @@ import router from "@/router";
 import pinia from "@/store";
 //引入路由鉴权
 import "./permission";
+//引入暗黑模式
+import "element-plus/theme-chalk/dark/css-vars.css";
 //安装element-plus
 //app.use(ElementPlus);
 app.use(ElementPlus, {

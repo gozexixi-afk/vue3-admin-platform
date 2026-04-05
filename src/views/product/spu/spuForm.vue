@@ -151,6 +151,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: "spuForm" });
 import useUserStore from "@/store/modules/user";
 import {
   reqAddSpu,

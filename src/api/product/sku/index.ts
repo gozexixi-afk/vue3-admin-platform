@@ -1,20 +1,20 @@
 // sku管理模块相关接口
 
-import request from '@/utils/request';
-import type { SkuDetailResponseData, SkuListResponseData } from './type';
+import request from "@/utils/request";
+import type { SkuDetailResponseData, SkuListResponseData } from "./type";
 
 // 各接口地址
 const API = {
   // 获取SKU分页列表
-  EXISITNG_SKU_URL: '/admin/product/list/', // {page}/{limit}
+  EXISITNG_SKU_URL: "/admin/product/list/", // {page}/{limit}
   // 上架SKU
-  SKU_ONSALE_URL: '/admin/product/onSale/', // {skuId}
+  SKU_ONSALE_URL: "/admin/product/onSale/", // {skuId}
   // 下架SKU
-  SKU_CANCELSALE_URL: '/admin/product/cancelSale/', // {skuId}
+  SKU_CANCELSALE_URL: "/admin/product/cancelSale/", // {skuId}
   // 获取SKU详情
-  SKU_DETAIL_URL: '/admin/product/getSkuInfo/', // {skuId}
+  SKU_DETAIL_URL: "/admin/product/getSkuInfo/", // {skuId}
   // 删除SKU
-  DELETE_SKU_URL: '/admin/product/deleteSku/', // {skuId}
+  DELETE_SKU_URL: "/admin/product/deleteSku/", // {skuId}
 };
 
 // 获取SKU分页列表

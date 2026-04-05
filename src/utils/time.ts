@@ -5,7 +5,7 @@ export const getTime = () => {
   let hours: number = new Date().getHours();
   if (hours < 9) {
     message = "早上";
-  } else if (hours <= 14) {
+  } else if (hours <= 12) {
     message = "上午";
   } else if (hours <= 18) {
     message = "下午";
