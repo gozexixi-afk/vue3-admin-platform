@@ -2,7 +2,8 @@
 import axios from "axios";
 // 引入
 import { ElMessage } from "element-plus";
-// import { useUserStore } from '@/store/modules/user';
+//引入用户相关仓库
+import useUserStore from "@/store/modules/user";
 
 // 1.利用axios对象的create方法，创建axios实例（其他配置：基础路径、超时时间）
 const request = axios.create({
@@ -17,10 +18,12 @@ request.interceptors.request.use((config) => {
   // config配置对象:headers属性请求头，给服务器端携带公共参数
 
   // // 🔺注意以下这句必须放在请求拦截器中，不能放全局，否则不保证获取最新的数据
-  // const userStore = useUserStore();
-  // if (userStore.token) {
-  //   config.headers.token = userStore.token;
-  // }
+  //获取用户相关小仓库：获取仓库内部token，登陆成功后携带给服务器
+  const userStore = useUserStore();
+  //将用户token放入请求头中
+  if (userStore.token) {
+    config.headers.token = userStore.token;
+  }
   // 必须返回配置对象否则报错
   return config;
 });

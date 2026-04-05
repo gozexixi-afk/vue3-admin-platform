@@ -1,14 +1,13 @@
+// 登录接口需要携带的参数ts类型
+export interface LoginFormData {
+  username: string;
+  password: string;
+}
 // 定义全部接口返回数据都拥有的ts类型
 export interface ResponseDate {
   code: number;
   message: string;
   ok: boolean;
-}
-
-// 登录接口需要携带的参数ts类型
-export interface LoginFormData {
-  username: string;
-  password: string;
 }
 
 // 登录接口返回的数据ts类型

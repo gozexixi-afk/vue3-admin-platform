@@ -19,8 +19,10 @@ const app = createApp(App);
 //svgicon改为自定义组件的方式
 import gloablComponent from "./components/index";
 //引入路由
-import router from "@/router/index";
-
+import router from "@/router";
+import pinia from "@/store";
+//引入路由鉴权
+import "./permission";
 //安装element-plus
 //app.use(ElementPlus);
 app.use(ElementPlus, {
@@ -29,4 +31,5 @@ app.use(ElementPlus, {
 app.use(gloablComponent);
 //注册模板路由
 app.use(router);
+app.use(pinia);
 app.mount("#app");

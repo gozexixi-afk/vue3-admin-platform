@@ -132,3 +132,8 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
 }
+
+/* 全局设置 box-sizing border-box 表示宽度 = 内容宽 + padding + border（不再向外扩展）*/
+* {
+  box-sizing: border-box;
+}
